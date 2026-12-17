@@ -20,11 +20,11 @@ jobs:
             target: x86_64-unknown-linux-gnu
             asset_name: lib-linux-x86_64.tar.gz
             bin_name: lib
-          - os: macos-14
+          - os: macos-latest
             target: aarch64-apple-darwin
             asset_name: lib-macos-arm64.tar.gz
             bin_name: lib
-          - os: macos-13
+          - os: macos-latest
             target: x86_64-apple-darwin
             asset_name: lib-macos-x86_64.tar.gz
             bin_name: lib
