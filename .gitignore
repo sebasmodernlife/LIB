@@ -1,0 +1,25 @@
+/target
+Cargo.lock
+.lib/
+*.sql.out
+.env
+
+# Rust
+/target/
+
+# LIB local state & exports
+.lib/
+*.sql
+!docker/**/*.sql
+!tests/**/*.sql
+
+# macOS & Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Local config & internal dev docs
+lib.toml
+GEMINI.md
+START_PROMPT.md
+TASKS.md

@@ -1,0 +1,36 @@
+# Configuración de ejemplo para LIB (Let It Be)
+[project]
+name = "app-local-dev"
+default_branch = "main"
+
+[remote]
+# Conexión directa a la BD de Desarrollo/QA (usar usuario de solo lectura)
+connection_url = "postgres://lib_readonly:readonly_pass@localhost:5433/app_qa"
+read_only_enforced = true
+
+[local]
+runtime = "docker"
+postgres_image = "postgres:16-alpine"
+container_name = "lib-test-local"
+host = "127.0.0.1"
+port = 5434
+user = "lib_local"
+password = "lib_password"
+database = "app_local"
+
+[proxy]
+# Puerto al que se conectará tu aplicación o cliente SQL (DBeaver, psql, etc.)
+listen_addr = "127.0.0.1:5439"
+# Límite automático cuando se ejecuta un SELECT sin cláusula LIMIT
+default_select_limit = 100
+# Habilitar hidratación automática al detectar Cache-Miss en SELECT ... WHERE
+enable_lazy_hydration = true
+# Profundidad máxima al resolver llaves foráneas (FK) padre
+max_fk_depth = 5
+
+[preseed]
+# Tablas que se pre-cargan al inicializar o crear una rama
+tables = [
+  { name = "countries", limit = 50 },
+  { name = "categories", limit = 50 }
+]

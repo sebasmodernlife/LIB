@@ -1,0 +1,34 @@
+services:
+  # Simula la base de datos remota compartida de Desarrollo / QA
+  pg-remote-qa:
+    image: postgres:16-alpine
+    container_name: lib-test-remote-qa
+    environment:
+      POSTGRES_USER: qa_admin
+      POSTGRES_PASSWORD: qa_password
+      POSTGRES_DB: app_qa
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./tests/fixtures/init_remote_qa.sql:/docker-entrypoint-initdb.d/01_init_remote_qa.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa_admin -d app_qa"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  # Simula el contenedor local de desarrollo administrado por LIB
+  pg-local-lib:
+    image: postgres:16-alpine
+    container_name: lib-test-local
+    environment:
+      POSTGRES_USER: lib_local
+      POSTGRES_PASSWORD: lib_password
+      POSTGRES_DB: app_local
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lib_local -d app_local"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
